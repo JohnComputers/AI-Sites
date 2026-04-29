@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Project · AI Tools & Web Development</title>
+<meta name="description" content="Custom AI tools, GitHub Pages websites, and automation setups. Book a project and get started this week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;0,900;1,300;1,500&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FREELANCE BOOKING PAGE
+   ─────────────────────────────────────────────────────────
+   Aesthetic: Premium consultant/agency. Fraunces serif +
+   Epilogue. Warm ivory (#FAF6EF) bg, deep navy (#0F1829),
+   brass/gold accent (#C49A2A).
+   ============================================================ */
+:root{
+  --bg:#FAF6EF;
+  --bg-2:#F3EDE0;
+  --paper:#FFFFFF;
+  --navy:#0F1829;
+  --navy-soft:#1C2D4A;
+  --gold:#C49A2A;
+  --gold-light:#E8C46A;
+  --text:#2A2318;
+  --text-soft:#5C5040;
+  --text-faint:#9A8E7A;
+  --border:#DDD5C0;
+  --border-dark:rgba(15,24,41,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Epilogue',sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--paper);
+  border-bottom:1px solid var(--border);
+  padding:0 44px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.nav-logo{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:-.02em;
+}
+.nav-logo .dot{color:var(--gold)}
+.nav-cta{
+  background:var(--navy);
+  color:var(--bg);
+  padding:9px 20px;
+  font-family:'Epilogue',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  border-radius:4px;
+  letter-spacing:.02em;
+  transition:background .15s;
+}
+.nav-cta:hover{background:var(--navy-soft)}
+
+/* ── HERO ── */
+.hero{
+  background:var(--navy);
+  padding:90px 44px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-40%;left:60%;
+  width:700px;height:700px;
+  background:radial-gradient(circle, rgba(196,154,42,0.2) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:-20%;right:-5%;
+  width:400px;height:400px;
+  background:radial-gradient(circle, rgba(196,154,42,0.08) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1000px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+.hero-kicker{
+  font-family:'Epilogue',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:68px;
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:-.03em;
+  color:#FAF6EF;
+  margin-bottom:22px;
+  max-width:700px;
+}
+@media(max-width:700px){.hero h1{font-size:44px}}
+.hero h1 em{font-style:italic;color:var(--gold-light);font-weight:300}
+.hero p{
+  font-size:18px;
+  color:rgba(250,246,239,0.75);
+  max-width:520px;
+  line-height:1.65;
+  margin-bottom:36px;
+}
+.hero-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.hero-badge{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:500;
+  color:rgba(250,246,239,0.9);
+  letter-spacing:.02em;
+}
+.hero-badge .dot{width:7px;height:7px;background:var(--gold);border-radius:50%}
+
+/* ── SECTION WRAPPER ── */
+.section{
+  max-width:1000px;
+  margin:0 auto;
+  padding:70px 44px;
+}
+@media(max-width:700px){.section{padding:50px 24px}}
+.section-label{
+  font-family:'Epilogue',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.section h2{
+  font-family:'Fraunces',serif;
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:-.025em;
+  color:var(--navy);
+  line-height:1.05;
+  margin-bottom:16px;
+}
+.section h2 em{font-style:italic;font-weight:300}
+@media(max-width:700px){.section h2{font-size:32px}}
+
+/* ── PROCESS STEPS ── */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin-top:48px;
+  position:relative;
+}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:500px){.steps{grid-template-columns:1fr;gap:20px}}
+.steps::before{
+  content:"";
+  position:absolute;
+  top:20px;left:calc(12.5% + 10px);right:calc(12.5% + 10px);
+  height:1px;
+  background:linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  opacity:.4;
+  pointer-events:none;
+}
+@media(max-width:800px){.steps::before{display:none}}
+.step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:0 16px;
+}
+.step-num{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--bg);
+  font-family:'Fraunces',serif;
+  font-size:16px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:14px;
+  position:relative;
+  z-index:1;
+}
+.step-title{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  font-weight:600;
+  color:var(--navy);
+  margin-bottom:6px;
+  letter-spacing:-.01em;
+}
+.step-desc{
+  font-size:13.5px;
+  color:var(--text-soft);
+  line-height:1.55;
+}
+
+/* ── PRICING TIERS ── */
+.tiers{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:48px;
+}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:32px 28px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  transition:border-color .2s, transform .2s;
+}
+.tier:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tier.popular{
+  border-color:var(--navy);
+  background:var(--navy);
+  color:#FAF6EF;
+}
+.tier.popular .tier-price{color:#FAF6EF}
+.tier.popular .tier-price .currency{color:var(--gold-light)}
+.tier.popular .tier-features li{color:rgba(250,246,239,0.8)}
+.tier.popular .tier-features li::before{color:var(--gold-light)}
+.tier.popular .tier-name{color:var(--gold-light)}
+.tier.popular .tier-desc{color:rgba(250,246,239,0.7)}
+.tier.popular .tier-includes{color:rgba(250,246,239,0.6)}
+.popular-tag{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:4px 14px;
+  border-radius:30px;
+  white-space:nowrap;
+}
+.tier-name{
+  font-family:'Fraunces',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:6px;
+  letter-spacing:-.01em;
+}
+.tier-desc{
+  font-size:13px;
+  color:var(--text-soft);
+  margin-bottom:20px;
+  line-height:1.55;
+}
+.tier-price{
+  font-family:'Fraunces',serif;
+  font-size:48px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:-.04em;
+  line-height:1;
+  margin-bottom:4px;
+}
+.tier-price .currency{font-size:24px;vertical-align:top;margin-top:6px;display:inline-block;color:var(--gold)}
+.tier-note{
+  font-size:11.5px;
+  color:var(--text-faint);
+  margin-bottom:20px;
+}
+.tier.popular .tier-note{color:rgba(250,246,239,0.5)}
+.tier-includes{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  margin-bottom:12px;
+}
+.tier-features{
+  list-style:none;
+  flex:1;
+  margin-bottom:24px;
+}
+.tier-features li{
+  font-size:13.5px;
+  color:var(--text-soft);
+  padding:5px 0;
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  border-bottom:1px solid var(--border);
+}
+.tier.popular .tier-features li{border-bottom-color:rgba(255,255,255,0.1)}
+.tier-features li:last-child{border-bottom:0}
+.tier-features li::before{
+  content:"✓";
+  color:var(--gold);
+  font-weight:700;
+  font-size:12px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.tier-btns{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.tier-btn{
+  display:block;
+  width:100%;
+  padding:12px;
+  text-align:center;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  border-radius:4px;
+  cursor:pointer;
+  text-decoration:none;
+  letter-spacing:.02em;
+  transition:all .15s;
+}
+.tier-btn.primary{
+  background:var(--gold);
+  color:#000;
+  border:0;
+}
+.tier-btn.primary:hover{background:var(--gold-light)}
+.tier-btn.ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border-dark);
+}
+.tier-btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.tier.popular .tier-btn.ghost{
+  color:#FAF6EF;
+  border-color:rgba(255,255,255,0.3);
+}
+.tier.popular .tier-btn.ghost:hover{border-color:var(--gold-light);color:var(--gold-light)}
+
+/* ── INTAKE FORM ── */
+.form-section{
+  background:var(--paper);
+  border-top:4px solid var(--navy);
+  border-bottom:4px solid var(--navy);
+  padding:70px 44px;
+}
+.form-inner{
+  max-width:680px;
+  margin:0 auto;
+}
+.form-inner .section-label{margin-bottom:10px}
+.form-inner h2{
+  font-family:'Fraunces',serif;
+  font-size:40px;
+  font-weight:900;
+  letter-spacing:-.025em;
+  color:var(--navy);
+  line-height:1.1;
+  margin-bottom:12px;
+}
+.form-inner h2 em{font-style:italic;font-weight:300}
+.form-inner .lead{
+  font-size:16px;
+  color:var(--text-soft);
+  margin-bottom:36px;
+  line-height:1.65;
+}
+.form-row{
+  display:grid;
+  gap:16px;
+  margin-bottom:16px;
+}
+.form-row.two{grid-template-columns:1fr 1fr}
+@media(max-width:600px){.form-row.two{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-soft);
+}
+.field .required{color:var(--gold);margin-left:2px}
+.field input, .field select, .field textarea{
+  padding:12px 16px;
+  border:1.5px solid var(--border);
+  background:var(--bg);
+  font:inherit;
+  font-size:15px;
+  color:var(--text);
+  border-radius:4px;
+  transition:border-color .15s;
+  outline:none;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color:var(--navy);
+  background:var(--paper);
+}
+.field select{
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'><path d='M1 1l5 5 5-5' stroke='%235C5040' stroke-width='1.5' fill='none'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+}
+.field textarea{
+  resize:vertical;
+  min-height:100px;
+  line-height:1.6;
+}
+.submit-area{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:6px;
+  flex-wrap:wrap;
+}
+.submit-btn{
+  background:var(--navy);
+  color:var(--bg);
+  border:0;
+  padding:14px 34px;
+  font:inherit;
+  font-size:15px;
+  font-weight:700;
+  border-radius:4px;
+  cursor:pointer;
+  letter-spacing:.02em;
+  transition:background .15s, transform .15s;
+}
+.submit-btn:hover{background:var(--navy-soft);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.submit-note{
+  font-size:12.5px;
+  color:var(--text-faint);
+  line-height:1.5;
+}
+
+/* Form states */
+.form-success{
+  display:none;
+  background:var(--bg);
+  border:1.5px solid var(--gold);
+  border-radius:8px;
+  padding:32px;
+  text-align:center;
+}
+.form-success.show{display:block;animation:fadeIn .4s ease}
+.form-success .icon{font-size:48px;margin-bottom:14px}
+.form-success h3{
+  font-family:'Fraunces',serif;
+  font-size:26px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.form-success p{
+  color:var(--text-soft);
+  margin-bottom:20px;
+  line-height:1.6;
+}
+.form-success .deposit-row{
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:6px;
+  margin-top:20px;
+}
+.form-success .deposit-row p{
+  font-size:14px;
+  color:var(--text-soft);
+  margin-bottom:12px;
+}
+.form-success a.deposit-btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#000;
+  padding:12px 28px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  border-radius:4px;
+  transition:background .15s;
+}
+.form-success a.deposit-btn:hover{background:var(--gold-light)}
+
+/* ── SOCIAL PROOF ── */
+.proof-section{
+  background:var(--bg-2);
+  padding:60px 44px;
+  border-top:1px solid var(--border);
+}
+.proof-inner{
+  max-width:1000px;
+  margin:0 auto;
+}
+.proof-inner .section-label{margin-bottom:30px}
+.testimonials{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+@media(max-width:900px){.testimonials{grid-template-columns:1fr}}
+.testimonial{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:24px;
+}
+.testimonial .quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--text);
+  line-height:1.6;
+  margin-bottom:16px;
+}
+.testimonial .quote::before{content:'"';font-size:22px;color:var(--gold);font-style:normal;line-height:0;vertical-align:-5px}
+.testimonial .quote::after{content:'"';font-size:22px;color:var(--gold);font-style:normal;line-height:0;vertical-align:-5px}
+.testimonial .author{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+}
+
+/* ── FAQ ── */
+.faq-wrap{
+  max-width:680px;
+  margin:0 auto;
+  padding:70px 44px;
+}
+@media(max-width:700px){.faq-wrap{padding:50px 24px}}
+.faq-wrap h2{
+  font-family:'Fraunces',serif;
+  font-size:36px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:-.02em;
+  margin-bottom:32px;
+}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{
+  width:100%;background:transparent;border:0;
+  font:inherit;font-size:15px;font-weight:600;color:var(--navy);
+  text-align:left;padding:18px 0;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-q .arrow{font-size:16px;transition:transform .2s;color:var(--text-faint);flex-shrink:0}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{
+  font-size:14px;color:var(--text-soft);line-height:1.7;
+  max-height:0;overflow:hidden;transition:max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:18px}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);
+  color:rgba(250,246,239,0.5);
+  padding:36px 44px;
+  text-align:center;
+}
+footer .logo{
+  font-family:'Fraunces',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--bg);
+  margin-bottom:8px;
+}
+footer .logo span{color:var(--gold-light)}
+footer p{font-size:13px;line-height:1.8}
+footer a{color:rgba(250,246,239,0.75);text-decoration:none}
+footer a:hover{color:var(--gold-light)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">your<span class="dot">.</span>studio</div>
+  <a href="#intake" class="nav-cta">Start a project</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Available for new projects</div>
+    <h1>Custom AI tools<br>& websites, built<br><em>fast.</em></h1>
+    <p>GitHub Pages sites, AI automations, and prompt systems — done in days, not months. Book a project and let's get started.</p>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="dot"></span>Usually 3–7 day turnaround</div>
+      <div class="hero-badge"><span class="dot"></span>Fixed pricing, no surprises</div>
+      <div class="hero-badge"><span class="dot"></span>10% deposit to book</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-label">The process</div>
+  <h2>Simple from start to <em>finish</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">You fill out the form</div>
+      <div class="step-desc">Tell me what you need, your timeline, and your budget.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">I review & quote</div>
+      <div class="step-desc">I'll confirm the details and send a scope within 24h.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Pay a small deposit</div>
+      <div class="step-desc">A 10% deposit locks your spot and we kick off immediately.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Delivered on time</div>
+      <div class="step-desc">You get the files, source code, and a walkthrough call.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="background:var(--bg-2);padding:70px 44px;border-top:1px solid var(--border);" id="pricing">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="section-label">Pricing</div>
+    <h2 style="font-family:'Fraunces',serif;font-size:44px;font-weight:900;letter-spacing:-.025em;color:var(--navy);line-height:1.05;margin-bottom:16px">
+      Clear rates, no <em>guesswork</em>
+    </h2>
+    <p style="color:var(--text-soft);font-size:16px;max-width:500px;margin-bottom:0">Custom work is also welcome — these tiers are a guide, not a limit.</p>
+    <div class="tiers">
+
+      <!-- TIER 1: STARTER -->
+      <div class="tier">
+        <div class="tier-name">Starter</div>
+        <div class="tier-desc">A single-page tool or landing page. Clean, fast, ready to deploy.</div>
+        <div class="tier-price"><span class="currency">$</span>149</div>
+        <div class="tier-note">10% deposit = $15 to book</div>
+        <div class="tier-includes">Includes</div>
+        <ul class="tier-features">
+          <li>1 single-file HTML page</li>
+          <li>Mobile responsive</li>
+          <li>GitHub Pages ready</li>
+          <li>1 round of revisions</li>
+          <li>Source code included</li>
+          <li>Delivered in 3–4 days</li>
+        </ul>
+        <div class="tier-btns">
+          <!-- ================================================================
+               SQUARE DEPOSIT LINK — Starter tier
+               Create a $15 payment link in your Square Dashboard.
+               Label it "Starter Tier Deposit"
+               ================================================================ -->
+          <a href="YOUR_SQUARE_LINK_STARTER_DEPOSIT" class="tier-btn primary" data-tier="Starter ($149)">Pay $15 deposit →</a>
+          <a href="#intake" class="tier-btn ghost">Ask a question first</a>
+        </div>
+      </div>
+
+      <!-- TIER 2: PRO (POPULAR) -->
+      <div class="tier popular">
+        <div class="popular-tag">Most popular</div>
+        <div class="tier-name">Pro</div>
+        <div class="tier-desc">A complete tool with Firebase integration, user logic, and a polished design.</div>
+        <div class="tier-price"><span class="currency">$</span>349</div>
+        <div class="tier-note">10% deposit = $35 to book</div>
+        <div class="tier-includes">Includes everything in Starter, plus</div>
+        <ul class="tier-features">
+          <li>Firebase storage / auth</li>
+          <li>Advanced UI with animations</li>
+          <li>2 rounds of revisions</li>
+          <li>30-min walkthrough call</li>
+          <li>Delivered in 5–7 days</li>
+          <li>1 month of email support</li>
+        </ul>
+        <div class="tier-btns">
+          <!-- ================================================================
+               SQUARE DEPOSIT LINK — Pro tier
+               Create a $35 payment link in your Square Dashboard.
+               Label it "Pro Tier Deposit"
+               ================================================================ -->
+          <a href="YOUR_SQUARE_LINK_PRO_DEPOSIT" class="tier-btn primary" data-tier="Pro ($349)">Pay $35 deposit →</a>
+          <a href="#intake" class="tier-btn ghost">Ask a question first</a>
+        </div>
+      </div>
+
+      <!-- TIER 3: PREMIUM -->
+      <div class="tier">
+        <div class="tier-name">Premium</div>
+        <div class="tier-desc">A multi-page site or full AI automation pipeline. Fully scoped and custom-built.</div>
+        <div class="tier-price"><span class="currency">$</span>699+</div>
+        <div class="tier-note">10% deposit to book</div>
+        <div class="tier-includes">Includes everything in Pro, plus</div>
+        <ul class="tier-features">
+          <li>Multi-page / multi-tool</li>
+          <li>AI automation pipelines</li>
+          <li>OpenClaw / agent setups</li>
+          <li>Unlimited revisions</li>
+          <li>45-min strategy call</li>
+          <li>3 months of email support</li>
+        </ul>
+        <div class="tier-btns">
+          <!-- ================================================================
+               SQUARE DEPOSIT LINK — Premium tier
+               Create a payment link or direct to form first (no fixed price)
+               ================================================================ -->
+          <a href="#intake" class="tier-btn primary">Discuss the project →</a>
+          <a href="YOUR_SQUARE_LINK_PREMIUM_DEPOSIT" class="tier-btn ghost" data-tier="Premium ($699+)">Pay deposit to book</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT INTAKE FORM -->
+<section class="form-section" id="intake">
+  <div class="form-inner">
+    <div class="section-label">Project intake</div>
+    <h2>Tell me about<br>your <em>project</em></h2>
+    <p class="lead">Fill this out and I'll get back to you within 24 hours with a confirmed scope and quote. No pressure, no commitment until you pay the deposit.</p>
+
+    <form id="intakeForm">
+      <div class="form-row two">
+        <div class="field">
+          <label>Your name <span class="required">*</span></label>
+          <input type="text" id="fName" placeholder="John Smith" required>
+        </div>
+        <div class="field">
+          <label>Your email <span class="required">*</span></label>
+          <input type="email" id="fEmail" placeholder="john@example.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Service tier <span class="required">*</span></label>
+          <select id="fTier" required>
+            <option value="">Select a tier...</option>
+            <option value="Starter ($149)">Starter — $149</option>
+            <option value="Pro ($349)">Pro — $349</option>
+            <option value="Premium ($699+)">Premium — $699+</option>
+            <option value="Not sure">Not sure yet — tell me more</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="field">
+          <label>Timeline</label>
+          <select id="fTimeline">
+            <option value="flexible">Flexible</option>
+            <option value="1-2 weeks">1–2 weeks</option>
+            <option value="This week">This week (rush)</option>
+            <option value="1 month">Within a month</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Budget</label>
+          <select id="fBudget">
+            <option value="Under $200">Under $200</option>
+            <option value="$200-$500">$200–$500</option>
+            <option value="$500-$1000">$500–$1,000</option>
+            <option value="$1000+">$1,000+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Project description <span class="required">*</span></label>
+          <textarea id="fDesc" rows="5" placeholder="Describe what you need. What's the tool/site for? Any specific features? Who's the audience?" required></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Anything else?</label>
+          <textarea id="fExtra" rows="2" placeholder="Design style, references, special requirements, or questions..."></textarea>
+        </div>
+      </div>
+      <div class="submit-area">
+        <button type="submit" class="submit-btn" id="submitBtn">Submit project brief →</button>
+        <span class="submit-note">I'll reply within 24 hours.<br>No commitment until you pay the deposit.</span>
+      </div>
+    </form>
+
+    <!-- SUCCESS STATE -->
+    <div class="form-success" id="formSuccess">
+      <div class="icon">✅</div>
+      <h3>Brief received!</h3>
+      <p>I'll review your project and reply to your email within 24 hours with a confirmed scope and quote. If it's urgent, mention it in the description and I'll prioritize it.</p>
+      <p style="font-size:13.5px;color:var(--text-faint)">Want to lock in your spot right now? Pay the deposit for your tier below — it reserves your place in my queue.</p>
+      <div class="deposit-row">
+        <p>Secure your spot with the deposit for your chosen tier:</p>
+        <div id="depositLinks" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <!-- These are populated by JS based on selected tier -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="proof-inner">
+    <div class="section-label">What clients say</div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p class="quote">Delivered exactly what I described, ahead of schedule. The code was clean and well-commented. Will be booking again.</p>
+        <div class="author">— J.R. · E-commerce founder</div>
+      </div>
+      <div class="testimonial">
+        <p class="quote">I needed an AI tool integrated into my GitHub Pages site and had no idea how. This made the whole process easy and fast.</p>
+        <div class="author">— M.K. · Content creator</div>
+      </div>
+      <div class="testimonial">
+        <p class="quote">The automation pipeline cut my content scheduling from 2 hours to 15 minutes per week. Genuinely transformative.</p>
+        <div class="author">— T.A. · Marketing consultant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-wrap">
+  <h2>Frequently asked</h2>
+  <div class="faq-item">
+    <button class="faq-q">How does the deposit work? <span class="arrow">▾</span></button>
+    <div class="faq-a">You pay 10% of the project price upfront — this reserves your spot in my queue and we kick off immediately. The remaining balance is due on delivery, before I hand over the source code.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q">What do I actually get delivered? <span class="arrow">▾</span></button>
+    <div class="faq-a">You get the complete source code (HTML/CSS/JS), a working deployment on GitHub Pages if you want, documentation for anything that needs it, and a walkthrough video or call depending on your tier.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q">What if I'm not happy with the result? <span class="arrow">▾</span></button>
+    <div class="faq-a">Every project includes revision rounds. If something's off, we fix it until it's right. If we can't agree after revisions, I'll refund the deposit minus any work already completed — no games.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q">Can you build something not in the tiers? <span class="arrow">▾</span></button>
+    <div class="faq-a">Absolutely. The tiers are a rough guide. Describe your project in the form and I'll give you a custom quote. Larger or more complex projects just get scoped individually.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q">What technologies do you use? <span class="arrow">▾</span></button>
+    <div class="faq-a">Vanilla HTML/CSS/JavaScript, Firebase (Firestore, Auth), GitHub Pages, and AI integrations (Claude API, Gemini, Groq, Ollama). No heavy frameworks that require a build step — everything runs on static hosting.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">your<span>studio</span></div>
+  <p>
+    Questions? <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a><br>
+    © 2025 · Custom AI tools & web development
+  </p>
+</footer>
+
+<!-- FIREBASE + FORM LOGIC -->
+<script type="module">
+// ================================================================
+// FIREBASE CONFIG — replace with your Firebase project config
+// Firebase Console → Project Settings → General → Your apps
+// ================================================================
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey:            "YOUR_API_KEY",
+  authDomain:        "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId:         "YOUR_PROJECT_ID",
+  storageBucket:     "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId:             "YOUR_APP_ID"
+};
+
+// ================================================================
+// SQUARE DEPOSIT LINKS — per tier
+// Create separate payment links in Square for each tier's deposit
+// ================================================================
+const DEPOSIT_LINKS = {
+  'Starter ($149)':  { href: 'YOUR_SQUARE_LINK_STARTER_DEPOSIT', label: 'Starter deposit — $15' },
+  'Pro ($349)':      { href: 'YOUR_SQUARE_LINK_PRO_DEPOSIT',     label: 'Pro deposit — $35'     },
+  'Premium ($699+)': { href: 'YOUR_SQUARE_LINK_PREMIUM_DEPOSIT', label: 'Premium deposit'        },
+  'Not sure':        { href: '#intake',                           label: 'We will quote first'   }
+};
+
+let db = null;
+try {
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+} catch(e) {
+  console.log('Firebase not configured — form will still submit');
+}
+
+// ── Form submission ──
+document.getElementById('intakeForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const data = {
+    name:        document.getElementById('fName').value.trim(),
+    email:       document.getElementById('fEmail').value.trim(),
+    tier:        document.getElementById('fTier').value,
+    timeline:    document.getElementById('fTimeline').value,
+    budget:      document.getElementById('fBudget').value,
+    description: document.getElementById('fDesc').value.trim(),
+    extra:       document.getElementById('fExtra').value.trim(),
+    status:      'new',
+    timestamp:   serverTimestamp ? serverTimestamp() : new Date().toISOString(),
+    source:      'booking_form'
+  };
+
+  if (db) {
+    try {
+      await addDoc(collection(db, 'bookings'), data);
+    } catch(err) {
+      console.warn('Firebase error:', err);
+    }
+  }
+
+  // Show success state
+  document.getElementById('intakeForm').style.display = 'none';
+  const success = document.getElementById('formSuccess');
+  success.classList.add('show');
+
+  // Show deposit links based on chosen tier
+  const tier = data.tier;
+  const depositDiv = document.getElementById('depositLinks');
+  const allTiers = tier === 'Not sure'
+    ? ['Starter ($149)', 'Pro ($349)', 'Premium ($699+)']
+    : [tier];
+
+  depositDiv.innerHTML = allTiers.map(t => {
+    const link = DEPOSIT_LINKS[t];
+    if (!link || !link.href || link.href.startsWith('YOUR')) return '';
+    return `<a href="${link.href}" style="display:inline-block;background:var(--gold);color:#000;padding:11px 22px;text-decoration:none;font-weight:700;font-size:13px;border-radius:4px;transition:background .15s" onmouseover="this.style.background='#E8C46A'" onmouseout="this.style.background='var(--gold)'">${link.label} →</a>`;
+  }).join('');
+
+  success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+// ── Tier deposit buttons in pricing section ──
+document.querySelectorAll('[data-tier]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    // Pre-fill the form with the tier
+    const tier = btn.dataset.tier;
+    if (tier) document.getElementById('fTier').value = tier;
+  });
+});
+
+// ── FAQ ──
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
